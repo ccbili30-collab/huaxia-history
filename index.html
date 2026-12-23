@@ -1,29 +1,103 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>三国历史数据概览 · 华夏历史数据库</title>
-<style>
-*{box-sizing:border-box}body{margin:0;background:#f7f7f3;color:#172f37;font:16px/1.6 system-ui,"PingFang SC",sans-serif;--red:#af4028;--green:#14645e;--line:#dce1db}main,nav{width:min(1170px,92%);margin:auto}nav,header,.flex,.tabs,.row{display:flex;align-items:center;gap:18px}nav{height:72px;gap:34px}a{color:inherit;text-decoration:none}nav a{font-size:15px}nav a:hover,summary:hover{color:var(--red)}nav strong{margin-right:auto;font: bold 21px serif;display:flex;align-items:center;gap:12px}em{font:normal 23px serif;color:white;background:var(--red);padding:5px 6px;border-radius:4px}header{background:#fff;border-bottom:1px solid var(--line)}button,select{font:inherit;color:inherit;cursor:pointer;background:white;border:1px solid var(--line);padding:7px 14px;border-radius:6px;font-size:14px}button:hover,select:hover{border-color:var(--green)}.hero{position:relative;isolation:isolate;overflow:hidden;padding:40px 0 28px}.hero svg{position:absolute;z-index:-1;right:0;bottom:0;width:53%;height:100%}h1,h2,h3,p{margin:0}h1{font: bold clamp(34px,4vw,52px)/1.3 "Songti SC",serif;letter-spacing:.04em;margin:10px 0}h2{font: bold 25px/1.5 "Songti SC",serif}h3{font-size:18px}small,.sub,footer{color:#586c70;font-size:14px}.kicker{color:var(--red);letter-spacing:.13em;font:bold 13px system-ui}.panel{border:1px solid var(--line);background:white;border-radius:12px;padding:25px 28px;margin-bottom:22px}.stats{display:grid;grid-template-columns:repeat(4,1fr);padding:22px 0}.stats div{padding:0 26px;border-right:1px solid var(--line)}.stats div:last-child{border:0}.stats b{font: bold 39px Georgia;display:block;margin:4px 0}.stats span{font-size:14px;font-weight:600;color:#446360}.flex{justify-content:space-between;flex-wrap:wrap}.tabs{gap:4px;flex-wrap:wrap;margin:18px 0}.tabs button{border-color:transparent;color:#526568}.tabs .active{background:#164e4b;color:white}.tabs select{margin-left:auto}.plot{display:flex;gap:25px}.graph{flex:1;min-width:0}.bars{height:186px;display:flex;align-items:end;gap:3px;background:repeating-linear-gradient(to top,#e5eae6 0 1px,transparent 1px 25%);margin:12px 0 4px}.bars button{padding:0;height:100%;flex:1;display:flex;align-items:end;border:0;background:none;border-radius:0}.bars i{width:100%;background:#44847d;border-radius:3px 3px 0 0;min-height:2px}.bars button:hover i,.bars button:focus i,.bars .chosen i{background:var(--red)}.axis{display:flex;justify-content:space-between;font:14px Georgia;color:#627173}.year{width:260px;background:#f2f6f2;border-radius:8px;padding:16px 20px}.year b{font: bold 23px Georgia;color:var(--red)}.year .flex{gap:4px;margin-bottom:9px}.year button{padding:2px 10px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:22px}.row{margin:13px 0;gap:9px;font-size:15px}.row span{width:100px}.row div{flex:1;background:#eff1ec;height:10px;border-radius:5px}.row i{display:block;background:#317770;height:100%;border-radius:5px}.row b{text-align:right;width:42px}table{width:100%;border-collapse:collapse;text-align:left;margin:14px 0}td,th{padding:10px 6px;border-bottom:1px solid var(--line)}th{font-size:14px;color:#486665;background:#f5f7f4}.scroll{overflow:auto;max-height:370px}summary{cursor:pointer;font-weight:600}p{margin-top:9px}footer{padding:2px 0 32px}footer a,.source{color:var(--green);text-decoration:underline;text-underline-offset:4px}.num{color:var(--red)}[hidden]{display:none!important}section{scroll-margin-top:18px}
-@media(max-width:830px){nav{gap:10px;height:60px}nav strong{font-size:17px;gap:6px}nav a{font-size:13px}nav button{display:none}.hero svg{opacity:.32;width:80%}.hero{padding:25px 0}.stats,.pair{grid-template-columns:1fr 1fr}.pair{display:block}.panel{padding:17px}.stats{padding:0}.stats div{padding:14px;border-bottom:1px solid var(--line)}.stats b{font-size:30px}.stats small{font-size:12px}.plot{display:block}.year{width:100%;margin-top:14px}.bars{gap:1px;height:150px}.tabs button{padding:6px 9px}.tabs select{margin:5px 0}.axis{font-size:12px}h2{font-size:21px}td,th{white-space:nowrap;font-size:14px}nav a:nth-of-type(3){display:none}}
-</style>
-<header><nav><strong><em>華</em>华夏历史数据库</strong><a href="#trend">年度数据</a><a href="#sources">史料来源</a><a href="#coverage">覆盖范围</a><button onclick="downloadData()">↓　下载年度数据</button></nav></header>
-<main><div class="hero"><svg id="art" viewBox="0 0 620 210" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"><circle cx="437" cy="75" r="37" fill="#cd6042"/></svg><div class=kicker>三国专题　 /　 公元 220 — 280 年</div><h1>三国历史数据概览</h1><p>61 年间，地图收录了哪些史事？这些记载出自哪本书？</p></div>
-<div class="panel stats"><div><span>史事</span><b>472</b><small>每条均附史料引文</small></div><div><span>政区变更</span><b>224</b><small>包括改名、设立和改隶</small></div><div><span>统计记载</span><b>47</b><small>包括户数、人口等数字</small></div><div><span>地方计量</span><b>63</b><small>包括田租减免等记载</small></div></div>
-<section class=panel id=trend><div class=flex><h2>逐年收录情况</h2><button id=mode onclick="toggle()">切换为表格</button></div>
-<div class=tabs id=tabs></div><div id=plot class=plot><div class=graph><div class="flex sub"><span id=peak></span><span>点选年份查看明细</span></div><div class=bars id=bars></div><div class=axis id=axis></div></div><div class=year><div class=flex><button aria-label="上一年" onclick="choose(idx-1)">‹</button><b id=yr></b><button aria-label="下一年" onclick="choose(idx+1)">›</button></div><div id=details></div></div></div><div hidden class=scroll id=grid></div><p class=sub>按年度地图中的条目计数。收录量受史料留存和整理进度影响，不能用来判断哪一年发生的事情更多。</p></section>
-<div class=pair id=sources><section class=panel><div class=kicker>01　史料来源</div><h2>八成史事主引《三国志》</h2><p class=sub>按每条史事的主要来源归类，合并同书不同版本。</p><div id=books></div><details><summary>查看版本和来源</summary><p class=sub>《三国志》《晋书》使用维基文库及 Kanripo 的数字转录，《宋书》使用维基文库，《资治通鉴》《华阳国志》使用 Kanripo。每条只计一次，未累加旁证。</p></details></section>
-<section class=panel><div class=kicker>02　史料对读</div><h2>蜀汉有多少户？两书记载相差十万</h2><p class=sub>公元 221 年，两书记录的人口相同，户数不同。</p><table><tr><th>史料</th><th>登记户数</th><th>登记人口</th></tr><tr><td>《晋书》卷十四</td><td class=num>20 万户</td><td>90 万人</td></tr><tr><td>《通典》卷十二</td><td class=num>30 万户</td><td>90 万人</td></tr></table><p>地图并列保留两种记载，读者能核对差异。</p><p><a class=source href="https://github.com/kanripo/KR2a0015/blob/master/KR2a0015_014.txt">查《晋书》原卷 ↗</a>　<a class=source href="https://github.com/kanripo/KR2m0001/blob/master/KR2m0001_012.txt">查《通典》原卷 ↗</a></p></section></div>
-<section id=coverage class=panel><h2>地图还有哪些空白？</h2><p><b>472 条史事中，113 条已关联地点。</b> 其余 359 条需区分可定位到城、只能确定区域和缺少地点记载的情况。</p><p>61 年中，54 年沿用其他年份的疆域底图，57 年没有同年户籍统计。缺失的统计不能按零计算。</p><details><summary>全库规模与统计范围</summary><p>全库跨多个时期，登记 289 个来源编号，其中 265 个在记录、证据、地点或区域表中直接出现。记录表有 404,115 行，包含原文、索引和复核内容。地点表有 16,611 行，区域表有 3,838 行。一个来源编号不一定对应一部书。</p><p>本页仅汇总三国的 61 份年度文件。同一事件可能出现在不同栏目，各栏不能相加当作独立史实数。年份选择仅影响年度数据区。</p></details></section>
-<footer class=flex><span>华夏历史数据库　·　2026 年 12 月 13 日数据快照</span><button onclick="downloadData()">↓　下载 61 年汇总表</button></footer></main>
-<script>
-const D=[[[10, 6, 0, 3, 36], [10, 0, 0, 0, 0], 5, 220], [[10, 16, 4, 1, 30], [10, 0, 0, 0, 0], 2, 221], [[8, 4, 0, 0, 24], [8, 0, 0, 0, 0], 2, 221], [[9, 1, 0, 2, 26], [7, 1, 1, 0, 0], 4, 221], [[10, 1, 0, 0, 15], [10, 0, 0, 0, 0], 2, 221], [[9, 6, 0, 1, 30], [8, 1, 0, 0, 0], 2, 221], [[6, 9, 0, 1, 20], [6, 0, 0, 0, 0], 3, 221], [[8, 1, 0, 0, 10], [7, 1, 0, 0, 0], 2, 221], [[10, 8, 0, 1, 12], [10, 0, 0, 0, 0], 2, 221], [[5, 0, 0, 1, 25], [5, 0, 0, 0, 0], 4, 229], [[8, 2, 0, 1, 29], [8, 0, 0, 0, 0], 1, 229], [[9, 1, 0, 0, 29], [7, 2, 0, 0, 0], 1, 229], [[10, 3, 0, 0, 45], [10, 0, 0, 0, 0], 0, 229], [[9, 1, 0, 4, 26], [9, 0, 0, 0, 0], 2, 229], [[10, 2, 0, 0, 31], [10, 0, 0, 0, 0], 4, 229], [[9, 1, 0, 0, 43], [9, 0, 0, 0, 0], 2, 229], [[5, 1, 0, 1, 18], [5, 0, 0, 0, 0], 1, 229], [[11, 13, 0, 2, 18], [10, 1, 0, 0, 0], 1, 229], [[10, 20, 0, 1, 33], [9, 0, 0, 1, 0], 3, 238], [[4, 1, 0, 1, 17], [3, 1, 0, 0, 0], 1, 238], [[5, 1, 0, 1, 10], [4, 1, 0, 0, 0], 1, 238], [[7, 0, 0, 1, 12], [7, 0, 0, 0, 0], 2, 238], [[6, 1, 4, 0, 7], [6, 0, 0, 0, 0], 3, 238], [[6, 0, 0, 0, 11], [6, 0, 0, 0, 0], 1, 238], [[7, 0, 0, 0, 15], [7, 0, 0, 0, 0], 2, 238], [[9, 2, 0, 2, 12], [9, 0, 0, 0, 0], 2, 238], [[8, 0, 0, 1, 16], [8, 0, 0, 0, 0], 1, 238], [[10, 0, 0, 1, 11], [10, 0, 0, 0, 0], 2, 238], [[7, 0, 0, 1, 9], [7, 0, 0, 0, 0], 1, 238], [[5, 0, 0, 1, 10], [5, 0, 0, 0, 0], 1, 238], [[5, 0, 0, 1, 9], [5, 0, 0, 0, 0], 1, 238], [[6, 2, 0, 1, 15], [6, 0, 0, 0, 0], 1, 238], [[7, 0, 0, 0, 19], [6, 1, 0, 0, 0], 2, 238], [[4, 0, 0, 1, 23], [4, 0, 0, 0, 0], 1, 238], [[6, 0, 0, 1, 16], [6, 0, 0, 0, 0], 3, 238], [[6, 0, 0, 1, 19], [4, 1, 0, 0, 1], 2, 238], [[10, 0, 0, 0, 14], [10, 0, 0, 0, 0], 3, 238], [[8, 9, 0, 1, 12], [8, 0, 0, 0, 0], 2, 238], [[10, 0, 0, 1, 25], [8, 1, 1, 0, 0], 3, 238], [[6, 1, 0, 0, 9], [5, 0, 0, 1, 0], 1, 238], [[6, 5, 0, 0, 30], [6, 0, 0, 0, 0], 2, 238], [[7, 0, 0, 0, 11], [7, 0, 0, 0, 0], 0, 238], [[8, 0, 0, 1, 239], [8, 0, 0, 0, 0], 0, 238], [[6, 1, 17, 2, 21], [5, 1, 0, 0, 0], 1, 263], [[16, 1, 0, 1, 41], [16, 0, 0, 0, 0], 7, 263], [[9, 10, 0, 1, 15], [6, 2, 0, 0, 1], 4, 265], [[8, 16, 0, 1, 23], [4, 4, 0, 0, 0], 2, 265], [[10, 6, 0, 1, 13], [6, 4, 0, 0, 0], 2, 265], [[10, 1, 0, 1, 17], [3, 7, 0, 0, 0], 0, 265], [[11, 3, 0, 1, 23], [3, 8, 0, 0, 0], 2, 265], [[9, 1, 0, 2, 18], [3, 5, 1, 0, 0], 1, 265], [[9, 1, 0, 3, 22], [3, 5, 1, 0, 0], 1, 265], [[6, 0, 0, 1, 13], [3, 3, 0, 0, 0], 2, 265], [[6, 0, 0, 1, 12], [2, 3, 1, 0, 0], 0, 265], [[6, 2, 0, 1, 16], [1, 3, 2, 0, 0], 0, 265], [[7, 3, 0, 1, 9], [1, 6, 0, 0, 0], 3, 265], [[5, 1, 0, 2, 15], [2, 3, 0, 0, 0], 2, 265], [[5, 3, 0, 3, 13], [2, 3, 0, 0, 0], 1, 265], [[7, 0, 0, 2, 15], [2, 5, 0, 0, 0], 0, 265], [[6, 2, 0, 1, 19], [3, 3, 0, 0, 0], 2, 265], [[7, 55, 22, 2, 28], [0, 7, 0, 0, 0], 2, 280]],$=s=>document.getElementById(s),labels=['史事','政区变更','统计记载','地方计量','专题条目'],books=['三国志','晋书','宋书','资治通鉴','华阳国志'];
-let idx=1,cat=0;
-for(let j=0;j<4;j++){let pts=[];for(let x=0;x<=620;x+=2){let u=x+91*j;let h=(100-j*17+Math.sin(u/41)*29+Math.cos(u/19)*13+Math.sin(u/6)*4+Math.cos(u/2)*2)*Math.min(1,x/240);pts.push([x,210-h])}let path=pts.map(v=>v.join(',')).join(' ');$('art').innerHTML+='<polygon points="0,210 '+path+' 620,210" fill="'+['#d9e1d9','#b8cdc4','#81a79f','#396f6d'][j]+'"/>';for(let i=1;i<18;i++)$('art').innerHTML+='<polyline points="'+pts.map(([x,y])=>[x,y+(210-y)*i/18].join(',')).join(' ')+'" fill="none" stroke="#f7f7f3" opacity=".32" stroke-width=".7"/>'}
-$('tabs').innerHTML=labels.map((s,i)=>'<button onclick="cat='+i+';draw()">'+s+'</button>').join('')+'<select aria-label="选择年份" id=pick onchange="choose(this.selectedIndex)">'+D.map((_,i)=>'<option>公元 '+(220+i)+' 年</option>').join('')+'</select>';
-function choose(i){idx=Math.max(0,Math.min(60,i));$('pick').selectedIndex=idx;$('yr').textContent=(220+idx)+' 年';$('details').innerHTML=labels.map((s,i)=>'<div class="flex '+(i==cat?'num':'')+'">'+s+'<strong>'+D[idx][0][i]+' 条</strong></div>').join('');[...$('bars').children].forEach((b,i)=>b.classList.toggle('chosen',i==idx));if(!$('grid').hidden){$('grid').hidden=true;$('plot').hidden=false;$('mode').textContent='切换为表格'}}
-function draw(){let a=D.map(x=>x[0][cat]),mx=Math.max(...a);$('peak').textContent=labels[cat]+'共 '+a.reduce((x,y)=>x+y)+' 条　·　单年最多 '+mx+' 条';$('bars').innerHTML=a.map((v,i)=>'<button aria-label="'+(220+i)+' 年 '+v+' 条" title="'+(220+i)+' 年 · '+v+' 条" onclick="choose('+i+')"><i style="height:'+v/mx*100+'%;'+(!v?'background:#ced6d2':'')+'"></i></button>').join('');[...$('tabs').querySelectorAll('button')].forEach((b,i)=>b.classList.toggle('active',i==cat));choose(idx)}
-$('axis').innerHTML=[220,230,240,250,260,270,280].map(x=>'<span>'+x+'</span>').join('');
-$('books').innerHTML=books.map((s,i)=>{let n=D.reduce((a,x)=>a+x[1][i],0);return '<div class=row><span>《'+s+'》</span><div><i style="width:'+n/472*100+'%"></i></div><b>'+n+'</b></div>'}).join('');
-let rows=[['年份',...labels,'关联地点的史事','疆域依据年',...books.map(s=>'主引《'+s+'》的史事')],...D.map(([v,b,m,y],i)=>[220+i,...v,m,y,...b])];
-$('grid').innerHTML='<table>'+rows.map((r,i)=>'<tr>'+r.slice(0,8).map(x=>i?'<td>'+x+'</td>':'<th>'+x+'</th>').join('')+'</tr>').join('')+'</table>';
-function toggle(){$('grid').hidden=!$('grid').hidden;$('plot').hidden=!$('grid').hidden;$('tabs').hidden=!$('grid').hidden;$('mode').textContent=$('grid').hidden?'切换为表格':'切换为图表'}
-function downloadData(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+rows.map(r=>r.join(',')).join('\r\n')],{type:'text/csv'}));a.download='三国年度数据.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
-draw()
-</script></html>
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>华夏地图｜项目全景与数据进展</title>
+<meta name="description" content="从战国到当代，查看华夏地图的跨朝代资料、历史数据库、地图探索、古城漫游、创作和推演。">
+<meta property="og:title" content="华夏地图 · 项目全景与数据进展"><meta property="og:image" content="https://ccbili30-collab.github.io/huaxia-history/img/relief3d.jpg">
+<link rel="stylesheet" href="atlas.css">
+<script defer src="stats.js"></script><script defer src="atlas.js"></script>
+</head>
+<body id="home">
+<header><nav class="wrap">
+<a class="brand" href="#home"><svg viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" fill="#a83f28" rx="9"/><path d="M5 30 16 13l7 11 5-9 11 15M8 34h28M14 30l5-8m9-1 6 9" stroke="#fff7de" stroke-width="2" fill="none" /></svg>华夏地图</a>
+<div class="jump"><a href="#home"><span>项目总览</span><span class="compact">总览</span></a><a href="#data"><span>历代数据</span><span class="compact">历代</span></a><a href="#archive"><span>历史数据库</span><span class="compact">数据库</span></a><a href="#map"><span>地图探索</span><span class="compact">地图</span></a><a href="#create"><span>创作与推演</span><span class="compact">创作推演</span></a><a href="#plan"><span>下一步</span><span class="compact">计划</span></a></div>
+<a class="cta" href="https://1.13.249.47:28473/" target="_blank" rel="noopener">打开地图 ↗</a>
+</nav></header>
+<main>
+<section class="cover"><div class="wrap feature">
+<div><div class="eyebrow">项目阶段汇报　 /　 2026 年 12 月</div>
+<h1>华夏地图</h1>
+<h2>从战国到当代，<br>在同一张地图上看历史、改山河。</h2>
+<p>我们把历代城邑、人物和史事放回山川之间。选一年，查一座城的来历。再复制一份地图，改河、修路，看看居民迁往哪里，粮食够不够用。</p>
+<div class="actions"><a class="cta gold" href="#data">查看数据全貌 ↓</a><a href="#create" class="lightlink">看推演结果 →</a></div></div>
+<div class="showcase"><button class="photo" data-enlarge aria-label="放大产品实景"><img id="hero" fetchpriority="high" src="img/relief3d.jpg" alt="华夏地图 · 三维山河实景"></button>
+<div class="slider"><div id="slides" class="tabs"></div><span id="ord">01 / 04</span></div></div>
+</div></section>
+<div class="summary"><div class="wrap metrics">
+<a href="#archive"><strong>289</strong><span>个来源编号</span><small>含同书的不同版本</small></a>
+<a href="#data"><strong>18</strong><span>个时期</span><small>公元前 403 年至 2026 年</small></a>
+<a href="#data"><strong>1,741</strong><span>条城邑记录</span><small>保留不同时期的地名</small></a>
+<a href="#data"><strong>1,479</strong><span>条史事</span><small>分布在 947 个年份</small></a>
+<a href="#map"><strong>8</strong><span>座古城</span><small>从全城布局到街巷建筑</small></a>
+</div></div>
+<section class="wrap block" id="data">
+<div class="eyebrow">01　/　跨朝代地图</div>
+<div class="heading"><h2>18 个时期，分别收录了多少资料？</h2><a class="outline" href="periods.csv" download="华夏地图-历代统计.csv">↓　下载历代统计</a></div>
+<p class="lead">跨朝代资料包整理了 229 个历史分期和 203 份人物档案。点选一个时期，可以查看城邑、史事和人物数量，直接进入对应年代的地图。</p>
+<div class="panel">
+<div class="heading"><div id="measures" class="tabs"></div><button class="outline" id="switch">查看完整表格</button></div>
+<div id="chart" class="chartBox"><div><div class="hint" id="chartLabel"></div><div class="columns" id="columns"></div></div><aside id="periodInfo" aria-live="polite"></aside></div>
+<div id="periodTable" class="scroll" hidden></div>
+<p class="note">按《江山时序》固定版本分期归类。城邑跨时期可重复记录，朝代交替年份可能归入相邻两期。疆域底图截至 1948 年，之后仍可查询已有地名和史事。</p>
+</div>
+<details class="line"><summary>展开年号、政权、关隘、交通、文献等 16 类目录统计</summary><div id="kinds" class="gridList"></div><p class="note">检索目录与上方各时期的数据有交集。交通线路的 28 个节点对应 26 处不同位置。</p></details>
+<div class="case"><span>专题核查</span><div><h3>三国资料细到哪一年、哪一条引文？</h3><p>另按公元 220—280 年逐年整理，收录 472 条史事、224 条政区变更。与跨朝代资料有重叠，两套数量不相加。</p></div><a href="sanguo.html">看 61 年明细 →</a></div>
+</section>
+<div class="tint">
+<section id="archive" class="wrap block">
+<div class="eyebrow">02　/　华夏历史数据库</div>
+<div class="heading"><h2>资料从哪里来，用在了哪里？</h2><a class="outline" href="archive.csv" download="华夏地图-来源分组.csv">↓　下载来源统计</a></div>
+<p class="lead">含同书的不同版本了 289 个来源编号，其中 265 个能在下列四张表中找到记录。同一部书的不同卷次或数字版本可以有多个编号。</p>
+<div class="panel">
+<div class="totals"><div>整理记录<b>404,115</b><small>原文片段、索引、复核等</small></div><div>证据关联<b>567,150</b><small>连接条目和支持它的依据</small></div><div>地点记录<b>16,611</b><small>地名、年代和位置</small></div><div>区域记录<b>3,838</b><small>时段和范围</small></div></div>
+<div id="ledger" class="scroll"></div>
+<p class="note">以上为 12 月 13 日档案快照。按主要用途归为八组，每个来源编号只计入一组。表内统计行数，不能相加作为独立史实数。0 表示这张表没有直接使用该编号。</p>
+</div>
+<div class="sourceCase">
+<div><div class="eyebrow">从原书查到字段</div><h3>以一份资料为例</h3><p>选取五份不同来源，查看每份资料在档案里留下了什么。</p><div class="stack" id="sampleChoices"></div></div><article class="panel" id="sample" aria-live="polite"></article>
+</div>
+<div class="heading"><h3>从资料到地图，团队怎么分工？</h3><a class="textlink" href="https://1.13.249.47:18473/" target="_blank" rel="noopener">进入治理平台（需权限） ↗</a></div>
+<div class="flow">
+<div><b>01　收集原件</b><p>古籍保存版本、卷页和原文。地图标明年代和图幅，地形记录分辨率与来源。</p></div>
+<div><b>02　按地区整理</b><p>以州郡为单位分工。整理者借助 AI 核对别名、纪年和上下级关系，为结论附上证据。</p></div>
+<div><b>03　独立复核</b><p>另一名复核者或独立 AI 节点回查原书。证据不足就退回，保留异说，核准后再签发正式编号。</p></div>
+<div><b>04　地图按需读取</b><p>发布时按时期整理疆域、按区域切分地形。网页按年份和视野加载，用户的改动另存为分支。</p></div>
+</div>
+<details class="line"><summary>查看治理平台的 15 个资料类别，以及前后端如何配合</summary>
+<div class="four"><div><b>时间与空间</b><p>纪年与朝代、政区与地名、山川地貌、河流与水系、道路交通</p></div><div><b>人和社会</b><p>人物、事件、职官与任职、亲属与交往、人口与经济、气候与灾异</p></div><div><b>证据与研究</b><p>史籍与引文、图集与档案、目录与编码、研究记录</p></div></div>
+<p>治理平台用 PostgreSQL 分开保存原始资料与已复审的事实。网页用 MapLibre GL 和 Three.js 显示地形、城池与建筑。创作分支保存在浏览器的 IndexedDB，部分计算由 Web Worker 在后台执行。</p>
+<p class="note">15 类指治理平台的分区设计。上方统计取自地图档案快照，不能用它推算治理平台已复审或已签发的数量。</p></details>
+</section></div>
+<section class="wrap block" id="map">
+<div class="eyebrow">03　/　地图探索与历史研究</div>
+<div class="heading"><h2>从地球看山势，走进古城看街巷</h2><a class="outline" target="_blank" rel="noopener" href="https://1.13.249.47:28473/?view=general&mode=earth">进入 Earth 视图 ↗</a></div>
+<p class="lead">地图提供地球、二维山河、三维山河、二维舆图、三维舆图五种视图。八座可漫游的古城包括邺城、洛阳、建业、成都、武昌、许昌、长安和谯。</p>
+<div class="viewer"><div id="viewTabs" class="tabs"></div><div class="preview">
+<button class="photo" data-enlarge aria-label="放大地图实景"><img id="mapImage" loading="lazy" src="img/earth.jpg" alt="地球视图"></button>
+<div class="description"><div class="eyebrow" id="modeLabel"></div><h3 id="modeTitle"></h3><p id="modeText"></p><p class="note" id="modeNote"></p><div class="arrows"><button aria-label="上一张" id="prev">←</button><button aria-label="下一张" id="next">→</button><span id="position"></span></div></div>
+</div></div>
+<div class="examples"><div><b>查一个人</b><p>搜索诸葛亮，沿行迹从柴桑看到汉中。人物亲自到场和史书只提到其名，分开记录。</p></div><div><b>对照两年</b><p>把蜀汉灭亡前后的疆域放在一起，看同一座城的归属怎么变。</p></div><div><b>回到原书</b><p>平州何时设立？《晋书·武帝纪》记为 274 年，《地理志》记为 276 年。地图保留两种说法。</p></div></div>
+</section>
+<div class="dark"><section id="create" class="block wrap">
+<div class="eyebrow">04　/　创作与推演</div>
+<div class="heading"><h2>改一处山河，对比两个世界</h2><div class="actions"><a class="outline" href="https://1.13.249.47:28473/?workspace=create" target="_blank" rel="noopener">进入创作 ↗</a><a class="cta gold" href="https://1.13.249.47:28473/?workspace=simulate" target="_blank" rel="noopener">进入推演 ↗</a></div></div>
+<p class="lead">从只读主世界复制一个分支。地形、河流、道路和疆域决定空间关系，城池的人口、农田、存粮等数值决定起点。修改之后，按月观察供水、运费、迁移和粮价的变化。</p>
+<div class="steps" id="steps"></div>
+<div class="exp">
+<div class="heading"><h3>汉水实验 · 挖开山口，居民去了哪里？</h3><div class="tabs" id="waterTabs"></div></div>
+<div class="preview"><button class="photo" data-enlarge aria-label="查看模拟实验大图"><img loading="lazy" id="waterImage" src="img/surge-final.jpg" alt="开口后模拟淹没范围"></button><div class="description" id="outcome" aria-live="polite"></div></div>
+<p class="note">实验从同一份蓄水八个月的存档分出两支，一支保留山口，另一支挖开缺口。三座城镇均为架空设定，数字来自模型运行，不能用于现实水灾预测。</p>
+</div>
+<div class="examples"><div><b>修路影响运费</b><p>关中实验中，望川至北丘每运百份粮，运费从 216.33 钱降至 154.88 钱。</p></div><div><b>改河影响供水</b><p>新增一条河后，附近池阳县的模型供水指数从 78 升至 95。</p></div><div><b>编写自己的规则</b><p>可以设定“长安每月繁荣增加 2.5”，推演后按月查看结果。</p></div></div>
+<details class="line"><summary>如何接着玩，或把结果交给别人？</summary><p>地图站保留了三城粮贸《山谷粮市》和四城防汛《泽国》两套内置剧本。<a href="https://1.13.249.47:28473/?workspace=create&scenario=classic" target="_blank" rel="noopener">打开剧本入口 ↗</a></p><p>个人分支保存在当前站点、当前浏览器。跨设备可导出起点文件，再导入一个新世界。文件不包含整棵分支树。对照结果可以另行导出报告。</p></details>
+</section></div>
+<section class="wrap block" id="plan"><div class="eyebrow">05　/　下一阶段建议</div>
+<h2>让更多人用同一份资料做出可玩的地图</h2>
+<p class="lead">建议选汉中一条粮道做下一轮联合验证。研究者查清路线，创作者修改通行条件，试玩者看能否把粮送到。用一次完整试玩判断地图还缺什么。</p>
+<div class="examples"><div><b>数据整理　·　补地点和年代</b><p>三国专题有 359 条史事尚未关联地点。逐条区分可定位、只能确定区域和史书未写地点的情况。</p></div><div><b>地图制作　·　标明依据</b><p>把古道、渡口的来源和适用年代放到图上。对沿用其他年份的疆域图标清依据年。</p></div><div><b>创作与测试　·　验证玩法</b><p>让一位创作者设定断粮与改道规则，再请另一位玩家独立完成。记录卡点，复查运粮结果。</p></div></div>
+</section></main>
+<footer><div class="wrap"><strong>华夏地图　/　资料与版本</strong><p>跨朝代统计取自<a href="https://1.13.249.47:28473/data/atlas/sources.html">地图站公开资料</a>，按<a href="https://github.com/DeanChensj/jiangshan-map/tree/f341db2a821b16b02c28665a3b1b9c9bda09c9ce">江山时序 · © 2026 DeanChensj</a>固定版本汇总，<a href="https://www.gnu.org/licenses/gpl-3.0.html">GPL-3.0</a>。档案与三国专题取自 2026 年 12 月 13 日快照。产品画面来自 12 月 12—16 日的实机演示，线上界面可能变化。</p>
+<details><summary>地形与影像署名</summary><p>现代地理参考包含 NOAA ETOPO 2022、Natural Earth、Copernicus Land Cover 100m（Buchhorn et al., 2020，CC BY 4.0；植被、冰雪与裸地经重采样）、NASA/Goddard Space Flight Center。<a href="https://1.13.249.47:28473/data/atlas/terrain-sources.txt">地形来源和处理说明</a> · <a href="https://1.13.249.47:28473/data/atlas/water/README.txt">河网来源</a></p><p>Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.</p></details></div></footer>
+<dialog id="zoom" aria-label="实机画面"><button id="close" aria-label="关闭大图">关闭　×</button><img alt="" id="big"></dialog>
+</body></html>
