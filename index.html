@@ -1,103 +1,29 @@
-<!doctype html>
-<html lang="zh-CN">
-<head>
+<!doctype html><html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>华夏地图｜项目全景与数据进展</title>
-<meta name="description" content="从战国到当代，查看华夏地图的跨朝代资料、历史数据库、地图探索、古城漫游、创作和推演。">
-<meta property="og:title" content="华夏地图 · 项目全景与数据进展"><meta property="og:image" content="https://ccbili30-collab.github.io/huaxia-history/img/relief3d.jpg">
-<link rel="stylesheet" href="atlas.css">
-<script defer src="stats.js"></script><script defer src="atlas.js"></script>
-</head>
-<body id="home">
-<header><nav class="wrap">
-<a class="brand" href="#home"><svg viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" fill="#a83f28" rx="9"/><path d="M5 30 16 13l7 11 5-9 11 15M8 34h28M14 30l5-8m9-1 6 9" stroke="#fff7de" stroke-width="2" fill="none" /></svg>华夏地图</a>
-<div class="jump"><a href="#home"><span>项目总览</span><span class="compact">总览</span></a><a href="#data"><span>历代数据</span><span class="compact">历代</span></a><a href="#archive"><span>历史数据库</span><span class="compact">数据库</span></a><a href="#map"><span>地图探索</span><span class="compact">地图</span></a><a href="#create"><span>创作与推演</span><span class="compact">创作推演</span></a><a href="#plan"><span>下一步</span><span class="compact">计划</span></a></div>
-<a class="cta" href="https://1.13.249.47:28473/" target="_blank" rel="noopener">打开地图 ↗</a>
-</nav></header>
+<title>华夏地图 · 逐项查数据来源</title>
+<meta name="description" content="按书名、出处和入库表查找华夏地图使用的文献与地理资料。核对每个来源的提取内容、处理方式、入库行数和实际引用位置。">
+<link rel="stylesheet" href="sources.css"></head>
+<body>
+<header><div class="belt"><b><i>華</i>华夏地图<span> / </span>数据来源</b><div class="tools"><small id="edition"></small><button id="explain">统计口径</button><button id="export">↓ 下载清单</button></div></div></header>
 <main>
-<section class="cover"><div class="wrap feature">
-<div><div class="eyebrow">项目阶段汇报　 /　 2026 年 12 月</div>
-<h1>华夏地图</h1>
-<h2>从战国到当代，<br>在同一张地图上看历史、改山河。</h2>
-<p>我们把历代城邑、人物和史事放回山川之间。选一年，查一座城的来历。再复制一份地图，改河、修路，看看居民迁往哪里，粮食够不够用。</p>
-<div class="actions"><a class="cta gold" href="#data">查看数据全貌 ↓</a><a href="#create" class="lightlink">看推演结果 →</a></div></div>
-<div class="showcase"><button class="photo" data-enlarge aria-label="放大产品实景"><img id="hero" fetchpriority="high" src="img/relief3d.jpg" alt="华夏地图 · 三维山河实景"></button>
-<div class="slider"><div id="slides" class="tabs"></div><span id="ord">01 / 04</span></div></div>
-</div></section>
-<div class="summary"><div class="wrap metrics">
-<a href="#archive"><strong>289</strong><span>个来源编号</span><small>含同书的不同版本</small></a>
-<a href="#data"><strong>18</strong><span>个时期</span><small>公元前 403 年至 2026 年</small></a>
-<a href="#data"><strong>1,741</strong><span>条城邑记录</span><small>保留不同时期的地名</small></a>
-<a href="#data"><strong>1,479</strong><span>条史事</span><small>分布在 947 个年份</small></a>
-<a href="#map"><strong>8</strong><span>座古城</span><small>从全城布局到街巷建筑</small></a>
-</div></div>
-<section class="wrap block" id="data">
-<div class="eyebrow">01　/　跨朝代地图</div>
-<div class="heading"><h2>18 个时期，分别收录了多少资料？</h2><a class="outline" href="periods.csv" download="华夏地图-历代统计.csv">↓　下载历代统计</a></div>
-<p class="lead">跨朝代资料包整理了 229 个历史分期和 203 份人物档案。点选一个时期，可以查看城邑、史事和人物数量，直接进入对应年代的地图。</p>
-<div class="panel">
-<div class="heading"><div id="measures" class="tabs"></div><button class="outline" id="switch">查看完整表格</button></div>
-<div id="chart" class="chartBox"><div><div class="hint" id="chartLabel"></div><div class="columns" id="columns"></div></div><aside id="periodInfo" aria-live="polite"></aside></div>
-<div id="periodTable" class="scroll" hidden></div>
-<p class="note">按《江山时序》固定版本分期归类。城邑跨时期可重复记录，朝代交替年份可能归入相邻两期。疆域底图截至 1948 年，之后仍可查询已有地名和史事。</p>
+<div id="side">
+<div class="find">
+<h1>按来源查数据</h1>
+<div class="ranges" id="ranges"></div>
+<label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15 22 22"/></svg><input type="search" id="q" placeholder="搜书名、平台、提取内容或表名" autocomplete="off" aria-label="搜索目录"></label>
+<div class="filters"><select id="cat" aria-label="按资料类型筛选"><option value="">所有资料类型</option></select><select id="stage" aria-label="按去向筛选"><option value="">全部去向</option><option value="records">有主记录</option><option value="evidence">有佐证</option><option value="geo">有地点或区域</option><option value="used">有输出引用</option><option value="usedNo">有引用但四表无行</option><option value="noUse">未匹配到输出</option><option value="none">四表无行</option><option value="replay">有回放登记</option><option value="quotes">有专题短引</option></select></div>
+<div class="between small"><span id="count" aria-live="polite"></span><button id="reset">清空筛选</button></div></div>
+<div id="list" aria-label="来源目录"></div>
 </div>
-<details class="line"><summary>展开年号、政权、关隘、交通、文献等 16 类目录统计</summary><div id="kinds" class="gridList"></div><p class="note">检索目录与上方各时期的数据有交集。交通线路的 28 个节点对应 26 处不同位置。</p></details>
-<div class="case"><span>专题核查</span><div><h3>三国资料细到哪一年、哪一条引文？</h3><p>另按公元 220—280 年逐年整理，收录 472 条史事、224 条政区变更。与跨朝代资料有重叠，两套数量不相加。</p></div><a href="sanguo.html">看 61 年明细 →</a></div>
-</section>
-<div class="tint">
-<section id="archive" class="wrap block">
-<div class="eyebrow">02　/　华夏历史数据库</div>
-<div class="heading"><h2>资料从哪里来，用在了哪里？</h2><a class="outline" href="archive.csv" download="华夏地图-来源分组.csv">↓　下载来源统计</a></div>
-<p class="lead">含同书的不同版本了 289 个来源编号，其中 265 个能在下列四张表中找到记录。同一部书的不同卷次或数字版本可以有多个编号。</p>
-<div class="panel">
-<div class="totals"><div>整理记录<b>404,115</b><small>原文片段、索引、复核等</small></div><div>证据关联<b>567,150</b><small>连接条目和支持它的依据</small></div><div>地点记录<b>16,611</b><small>地名、年代和位置</small></div><div>区域记录<b>3,838</b><small>时段和范围</small></div></div>
-<div id="ledger" class="scroll"></div>
-<p class="note">以上为 12 月 13 日档案快照。按主要用途归为八组，每个来源编号只计入一组。表内统计行数，不能相加作为独立史实数。0 表示这张表没有直接使用该编号。</p>
-</div>
-<div class="sourceCase">
-<div><div class="eyebrow">从原书查到字段</div><h3>以一份资料为例</h3><p>选取五份不同来源，查看每份资料在档案里留下了什么。</p><div class="stack" id="sampleChoices"></div></div><article class="panel" id="sample" aria-live="polite"></article>
-</div>
-<div class="heading"><h3>从资料到地图，团队怎么分工？</h3><a class="textlink" href="https://1.13.249.47:18473/" target="_blank" rel="noopener">进入治理平台（需权限） ↗</a></div>
-<div class="flow">
-<div><b>01　收集原件</b><p>古籍保存版本、卷页和原文。地图标明年代和图幅，地形记录分辨率与来源。</p></div>
-<div><b>02　按地区整理</b><p>以州郡为单位分工。整理者借助 AI 核对别名、纪年和上下级关系，为结论附上证据。</p></div>
-<div><b>03　独立复核</b><p>另一名复核者或独立 AI 节点回查原书。证据不足就退回，保留异说，核准后再签发正式编号。</p></div>
-<div><b>04　地图按需读取</b><p>发布时按时期整理疆域、按区域切分地形。网页按年份和视野加载，用户的改动另存为分支。</p></div>
-</div>
-<details class="line"><summary>查看治理平台的 15 个资料类别，以及前后端如何配合</summary>
-<div class="four"><div><b>时间与空间</b><p>纪年与朝代、政区与地名、山川地貌、河流与水系、道路交通</p></div><div><b>人和社会</b><p>人物、事件、职官与任职、亲属与交往、人口与经济、气候与灾异</p></div><div><b>证据与研究</b><p>史籍与引文、图集与档案、目录与编码、研究记录</p></div></div>
-<p>治理平台用 PostgreSQL 分开保存原始资料与已复审的事实。网页用 MapLibre GL 和 Three.js 显示地形、城池与建筑。创作分支保存在浏览器的 IndexedDB，部分计算由 Web Worker 在后台执行。</p>
-<p class="note">15 类指治理平台的分区设计。上方统计取自地图档案快照，不能用它推算治理平台已复审或已签发的数量。</p></details>
-</section></div>
-<section class="wrap block" id="map">
-<div class="eyebrow">03　/　地图探索与历史研究</div>
-<div class="heading"><h2>从地球看山势，走进古城看街巷</h2><a class="outline" target="_blank" rel="noopener" href="https://1.13.249.47:28473/?view=general&mode=earth">进入 Earth 视图 ↗</a></div>
-<p class="lead">地图提供地球、二维山河、三维山河、二维舆图、三维舆图五种视图。八座可漫游的古城包括邺城、洛阳、建业、成都、武昌、许昌、长安和谯。</p>
-<div class="viewer"><div id="viewTabs" class="tabs"></div><div class="preview">
-<button class="photo" data-enlarge aria-label="放大地图实景"><img id="mapImage" loading="lazy" src="img/earth.jpg" alt="地球视图"></button>
-<div class="description"><div class="eyebrow" id="modeLabel"></div><h3 id="modeTitle"></h3><p id="modeText"></p><p class="note" id="modeNote"></p><div class="arrows"><button aria-label="上一张" id="prev">←</button><button aria-label="下一张" id="next">→</button><span id="position"></span></div></div>
-</div></div>
-<div class="examples"><div><b>查一个人</b><p>搜索诸葛亮，沿行迹从柴桑看到汉中。人物亲自到场和史书只提到其名，分开记录。</p></div><div><b>对照两年</b><p>把蜀汉灭亡前后的疆域放在一起，看同一座城的归属怎么变。</p></div><div><b>回到原书</b><p>平州何时设立？《晋书·武帝纪》记为 274 年，《地理志》记为 276 年。地图保留两种说法。</p></div></div>
-</section>
-<div class="dark"><section id="create" class="block wrap">
-<div class="eyebrow">04　/　创作与推演</div>
-<div class="heading"><h2>改一处山河，对比两个世界</h2><div class="actions"><a class="outline" href="https://1.13.249.47:28473/?workspace=create" target="_blank" rel="noopener">进入创作 ↗</a><a class="cta gold" href="https://1.13.249.47:28473/?workspace=simulate" target="_blank" rel="noopener">进入推演 ↗</a></div></div>
-<p class="lead">从只读主世界复制一个分支。地形、河流、道路和疆域决定空间关系，城池的人口、农田、存粮等数值决定起点。修改之后，按月观察供水、运费、迁移和粮价的变化。</p>
-<div class="steps" id="steps"></div>
-<div class="exp">
-<div class="heading"><h3>汉水实验 · 挖开山口，居民去了哪里？</h3><div class="tabs" id="waterTabs"></div></div>
-<div class="preview"><button class="photo" data-enlarge aria-label="查看模拟实验大图"><img loading="lazy" id="waterImage" src="img/surge-final.jpg" alt="开口后模拟淹没范围"></button><div class="description" id="outcome" aria-live="polite"></div></div>
-<p class="note">实验从同一份蓄水八个月的存档分出两支，一支保留山口，另一支挖开缺口。三座城镇均为架空设定，数字来自模型运行，不能用于现实水灾预测。</p>
-</div>
-<div class="examples"><div><b>修路影响运费</b><p>关中实验中，望川至北丘每运百份粮，运费从 216.33 钱降至 154.88 钱。</p></div><div><b>改河影响供水</b><p>新增一条河后，附近池阳县的模型供水指数从 78 升至 95。</p></div><div><b>编写自己的规则</b><p>可以设定“长安每月繁荣增加 2.5”，推演后按月查看结果。</p></div></div>
-<details class="line"><summary>如何接着玩，或把结果交给别人？</summary><p>地图站保留了三城粮贸《山谷粮市》和四城防汛《泽国》两套内置剧本。<a href="https://1.13.249.47:28473/?workspace=create&scenario=classic" target="_blank" rel="noopener">打开剧本入口 ↗</a></p><p>个人分支保存在当前站点、当前浏览器。跨设备可导出起点文件，再导入一个新世界。文件不包含整棵分支树。对照结果可以另行导出报告。</p></details>
-</section></div>
-<section class="wrap block" id="plan"><div class="eyebrow">05　/　下一阶段建议</div>
-<h2>让更多人用同一份资料做出可玩的地图</h2>
-<p class="lead">建议选汉中一条粮道做下一轮联合验证。研究者查清路线，创作者修改通行条件，试玩者看能否把粮送到。用一次完整试玩判断地图还缺什么。</p>
-<div class="examples"><div><b>数据整理　·　补地点和年代</b><p>三国专题有 359 条史事尚未关联地点。逐条区分可定位、只能确定区域和史书未写地点的情况。</p></div><div><b>地图制作　·　标明依据</b><p>把古道、渡口的来源和适用年代放到图上。对沿用其他年份的疆域图标清依据年。</p></div><div><b>创作与测试　·　验证玩法</b><p>让一位创作者设定断粮与改道规则，再请另一位玩家独立完成。记录卡点，复查运粮结果。</p></div></div>
-</section></main>
-<footer><div class="wrap"><strong>华夏地图　/　资料与版本</strong><p>跨朝代统计取自<a href="https://1.13.249.47:28473/data/atlas/sources.html">地图站公开资料</a>，按<a href="https://github.com/DeanChensj/jiangshan-map/tree/f341db2a821b16b02c28665a3b1b9c9bda09c9ce">江山时序 · © 2026 DeanChensj</a>固定版本汇总，<a href="https://www.gnu.org/licenses/gpl-3.0.html">GPL-3.0</a>。档案与三国专题取自 2026 年 12 月 13 日快照。产品画面来自 12 月 12—16 日的实机演示，线上界面可能变化。</p>
-<details><summary>地形与影像署名</summary><p>现代地理参考包含 NOAA ETOPO 2022、Natural Earth、Copernicus Land Cover 100m（Buchhorn et al., 2020，CC BY 4.0；植被、冰雪与裸地经重采样）、NASA/Goddard Space Flight Center。<a href="https://1.13.249.47:28473/data/atlas/terrain-sources.txt">地形来源和处理说明</a> · <a href="https://1.13.249.47:28473/data/atlas/water/README.txt">河网来源</a></p><p>Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.</p></details></div></footer>
-<dialog id="zoom" aria-label="实机画面"><button id="close" aria-label="关闭大图">关闭　×</button><img alt="" id="big"></dialog>
-</body></html>
+<div id="right"><div class="mob"><button id="back">← 全部来源</button><button id="copy2">复制链接</button></div><article id="profile"></article></div>
+</main>
+<dialog id="help"><div class="between"><h2>如何核对每份资料</h2><button id="close">关闭 ×</button></div>
+<p><b>仓库目录 · 289 个编号</b><br>2026 年 12 月 13 日档案。按 sources.id 统计，同一本书可以因版本、卷次或平台不同，分别登记。D 开头的编号是本页目录序号。</p>
+<p><b>补充目录 · 56 个编号</b><br>来源详表和原件索引共有 345 个编号，包含上述 289 个。多出的 56 个不在该快照的 sources 表里，仍可以在其他版本或输出中找到。分组仅用于检索。</p>
+<p><b>提取和入库</b><br>按来源编号分别核对 records、evidence、places、areas 四张表。其中 265 个编号在四表里有行，24 个只在这四表中查不到。记录数含输入文件和复核条目，不能当作史实数。佐证还可以指向其他来源整理的记录。</p>
+<p><b>输出文件与实际页面有区别</b><br>逐条检查 61 个年度文件里的史事、政区、统计、地方计量和专题，以及专题检索、专题补录、人物、原文索引、地点、道路和水系。按单个输出条目去重，同一条目中重复提到一个编号只计一次。不同文件可能有重叠。这里查的是资料被写到了哪里，不能推断网页访问量或上线情况。</p>
+<p>优先认顶层或引文里的主来源编号，再查上下文、位置依据等关联来源。没有直接编号时，按条目号匹配档案主键，再核对原始记录编号。这种匹配单独列为“由记录号关联”。没有匹配不等于没有使用。</p>
+<p><b>对照版本</b><br>回放版按另一份固定版本整理，主记录和佐证分表统计。专题按条目声明、短引关联分别计数，个人批次的登记也不能算成入库量。两版有交集，不能相加或据差额推断丢失。</p>
+<p id="boundary"></p></dialog>
+<div role="status" id="toast"></div>
+<script src="directory.js"></script><script src="sources.js"></script></body></html>
